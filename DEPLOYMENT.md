@@ -40,11 +40,8 @@ Before starting, ensure you have:
 
 ## 3. Step 2: Local Testing (Optional)
 
-1. Inside the `nextjs-app` directory, copy `.env.example` to `.env.local`:
-   ```bash
-   cp .env.example .env.local
-   ```
-2. Open `.env.local` and fill in your values:
+1. Create an untracked `.env.local` in the repository root.
+2. Set your own private values locally and in Vercel. Production builds require `ADMIN_PASSWORD` and `SESSION_SECRET`. Never commit real keys or passwords, even in example files.
    ```env
    NEXT_PUBLIC_SUPABASE_URL=https://your-project-id.supabase.co
    NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key

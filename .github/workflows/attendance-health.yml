@@ -1,0 +1,53 @@
+name: Attendance database health
+
+on:
+  schedule:
+    - cron: '0 1 * * *' # 09:00 Malaysia (UTC+8)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/attendance-health.yml']
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify the live form can read Supabase
+        shell: bash
+        run: |
+          node <<'NODE'
+          const url = 'https://attendance-system-nine-gamma.vercel.app/api/public/bootstrap';
+          // This GET reads settings even when the attendance form is locked.
+          // Never log response bodies, which can contain employee names.
+          async function check() {
+            for (let attempt = 1; attempt <= 3; attempt++) {
+              let reason = 'network error or timeout';
+              try {
+                const res = await fetch(url, {
+                  redirect: 'error',
+                  cache: 'no-store',
+                  signal: AbortSignal.timeout(25000)
+                });
+                reason = 'HTTP ' + res.status;
+                if (res.ok) {
+                  reason = 'unexpected response';
+                  const data = await res.json();
+                  if (typeof data?.isLocked === 'boolean' && Array.isArray(data.workers)) {
+                    console.log('Attendance database read succeeded.');
+                    return;
+                  }
+                }
+              } catch {
+                // Keep failure details limited to the safe categories above.
+              }
+              console.log('Attempt ' + attempt + ' failed: ' + reason);
+              if (attempt < 3) await new Promise(resolve => setTimeout(resolve, 15000));
+            }
+            console.error('::error::Attendance check failed. Check Supabase project status and Vercel logs.');
+            process.exitCode = 1;
+          }
+          check();
+          NODE

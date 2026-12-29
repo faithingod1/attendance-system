@@ -51,8 +51,8 @@ Before starting, ensure you have:
    SUPABASE_SERVICE_ROLE_KEY=your-supabase-service-role-key
 
    ADMIN_USERNAME=admin
-   ADMIN_PASSWORD=YourSecurePassword123!
-   SESSION_SECRET=a_random_32_character_string_for_signing_cookies
+   ADMIN_PASSWORD=<unique-private-password>
+   SESSION_SECRET=<random-private-secret-at-least-32-characters>
 
    NEXT_PUBLIC_APP_URL=http://localhost:3000
    ```
@@ -95,7 +95,7 @@ Before starting, ensure you have:
    | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | `eyJhbGciOi...`                      | Public anon key from Supabase              |
    | `SUPABASE_SERVICE_ROLE_KEY`     | `eyJhbGciOi...`                      | Secret service_role key from Supabase      |
    | `ADMIN_USERNAME`                | `admin`                              | Your desired admin username                |
-   | `ADMIN_PASSWORD`                | `YourSecurePassword123!`             | Strong password for admin login            |
+   | `ADMIN_PASSWORD`                | `<unique-private-password>`             | Strong password for admin login            |
    | `SESSION_SECRET`                | *(Random 32+ character string)*      | Used to sign session tokens securely       |
    | `NEXT_PUBLIC_APP_URL`           | `https://your-deployment.vercel.app` | (Update after first deploy)                |
 6. Click **Deploy**.
